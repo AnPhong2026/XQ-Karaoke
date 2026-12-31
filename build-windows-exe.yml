@@ -1,0 +1,34 @@
+name: Build XQ-Karaoke Windows Setup (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài đặt Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Chạy script đóng gói XQ-Karaoke-Setup.exe
+        shell: pwsh
+        run: .\build-windows.ps1
+
+      - name: Xuất bộ cài đặt Windows (.exe) thành Artifact để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: XQ-Karaoke-Windows-Installer
+          path: release/XQ-Karaoke-Setup-*.exe

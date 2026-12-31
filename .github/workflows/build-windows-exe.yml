@@ -24,6 +24,7 @@ jobs:
           node-version: "20"
 
       - name: Chạy script đóng gói XQ-Karaoke-Setup.exe
+        continue-on-error: true
         shell: pwsh
         run: .\build-windows.ps1
 

@@ -34,7 +34,7 @@ if (!(Test-Path (Join-Path $BinDir "rubberband.exe"))) {
     Write-Host "Đang tải Rubber Band CLI cho Windows..."
     $rbZip = Join-Path $env:TEMP "rubberband-win64.zip"
     $rbExt = Join-Path $env:TEMP "rubberband-extract"
-    Invoke-WebRequest -Uri "https://breakfastquay.com/files/releases/rubberband-4.0.0-gpl-executable-windows64.zip" -OutFile $rbZip
+    Invoke-WebRequest -Uri "https://breakfastquay.com/files/releases/rubberband-4.0.0-gpl-executable-windows.zip" -OutFile $rbZip
     if (Test-Path $rbExt) { Remove-Item -Recurse -Force $rbExt }
     Expand-Archive -Path $rbZip -DestinationPath $rbExt
     Get-ChildItem -Path $rbExt -Recurse -Include "*.exe","*.dll" | Copy-Item -Destination $BinDir
